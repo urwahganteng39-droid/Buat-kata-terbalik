@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Game Sambung Kata</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#1e1e2f;
+color:white;
+}
+
+#game{
+margin-top:40px;
+}
+
+input{
+padding:10px;
+font-size:18px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin:5px;
+}
+
+#result{
+font-size:40px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Game Sambung Kata</h1>
+
+<div id="timer">Waktu: 05:00</div>
+
+<div id="game">
+
+<h2 id="word">KATA</h2>
+
+<p>Sambung dengan huruf terakhir</p>
+
+<input id="answer" placeholder="Tulis kata...">
+
+<br><br>
+
+<button onclick="check()">Jawab</button>
+
+</div>
+
+<div id="result"></div>
+
+<div id="buttons" style="display:none;">
+<button onclick="restart()">🔁 Ulang</button>
+<button onclick="nextLevel()">➡️ Next Level</button>
+</div>
+
+<script>
+
+let words = ["kucing","gajah","harimau","ular","rumah"];
+let current = 0;
+
+document.getElementById("word").innerText = words[current];
+
+function check(){
+
+let input = document.getElementById("answer").value.toLowerCase();
+let lastLetter = words[current].slice(-1);
+
+if(input.startsWith(lastLetter)){
+
+document.getElementById("result").innerText = "YOU WIN 🏆";
+document.getElementById("buttons").style.display="block";
+
+}else{
+
+gameOver();
+
+}
+
+}
+
+function gameOver(){
+
+document.getElementById("result").innerText = "GAME OVER ❌";
+document.getElementById("buttons").style.display="block";
+
+}
+
+function restart(){
+
+location.reload();
+
+}
+
+function nextLevel(){
+
+current++;
+
+if(current >= words.length){
+
+document.getElementById("result").innerText="KAMU MENANG SEMUA LEVEL 🎉";
+return;
+
+}
+
+document.getElementById("word").innerText = words[current];
+document.getElementById("answer").value="";
+document.getElementById("result").innerText="";
+document.getElementById("buttons").style.display="none";
+
+}
+
+let time = 300;
+
+let timer = setInterval(function(){
+
+time--;
+
+let minutes = Math.floor(time/60);
+let seconds = time%60;
+
+if(seconds < 10) seconds = "0"+seconds;
+
+document.getElementById("timer").innerText =
+"Waktu: "+minutes+":"+seconds;
+
+if(time <= 0){
+
+clearInterval(timer);
+gameOver();
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
